@@ -22,6 +22,7 @@ class Barang extends Model
     'sumber_dana',
     'kondisi',
     'keterangan',
+    'foto',
 ];
 
     // Relasi Barang ke Unit Sekolah (Wajib untuk Tenancy Filament)

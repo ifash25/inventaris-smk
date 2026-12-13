@@ -39,8 +39,7 @@ class LokasiResource extends Resource
                     ->placeholder('Contoh: Lab Komputer 1, Kelas X RPL 1, Rak A')
                     ->required()
                     ->maxLength(255),
-            ])
-            ->maxWidth('xl');
+            ]);
     }
 
     public static function table(Table $table): Table

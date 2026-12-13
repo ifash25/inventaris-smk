@@ -80,8 +80,7 @@ class UserResource extends Resource
                     ->preload()
                     ->required(fn ($get) => $get('role') === 'admin_unit')
                     ->visible(fn ($get) => $get('role') === 'admin_unit'),
-            ])
-            ->maxWidth('2xl');
+            ]);
     }
 
     public static function table(Table $table): Table

@@ -11,12 +11,14 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -80,6 +82,13 @@ class BarangResource extends Resource
                             ->searchable()
                             ->preload()
                             ->required(),
+
+                        FileUpload::make('foto')
+                            ->label('Foto Barang (Opsional)')
+                            ->image()
+                            ->disk('public')
+                            ->directory('barang-fotos')
+                            ->columnSpanFull(),
                     ])->columns(2),
 
                 \Filament\Schemas\Components\Section::make('Detail Pengadaan')
@@ -137,6 +146,11 @@ class BarangResource extends Resource
     {
         return $table
             ->columns([
+                ImageColumn::make('foto')
+                    ->label('Foto')
+                    ->disk('public')
+                    ->circular(),
+
                 TextColumn::make('kode_barang')
                     ->label('Kode Barang')
                     ->searchable()
@@ -273,7 +287,27 @@ class BarangResource extends Resource
 
                         return new HtmlString("
                             <div class='flex flex-col items-center justify-center p-4 space-y-4 text-center'>
-                                <div class='p-4 border-2 border-dashed border-gray-300 rounded-lg bg-white inline-block text-black'>
+                                <style>
+    @media print {
+        body * { visibility: hidden; }
+        #qr-label-area, #qr-label-area * { visibility: visible; }
+        #qr-label-area {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            border: 1px solid #ccc !important;
+            border-radius: 8px;
+            padding: 20px !important;
+            margin: 0 !important;
+            background: white !important;
+            color: black !important;
+        }
+        .no-print { display: none !important; }
+        @page { margin: 10mm; }
+    }
+</style>
+<div id='qr-label-area' class='p-6 border-2 border-dashed border-gray-300 rounded-xl bg-white inline-block text-black shadow-sm'>
                                     <h3 class='font-bold text-lg text-black mb-1'>{$record->nama_barang}</h3>
                                     <p class='text-xs text-gray-600 mb-3'>{$record->kode_barang}</p>
                                     <div class='flex justify-center mb-2'>
@@ -283,7 +317,7 @@ class BarangResource extends Resource
                                         {$unitNama}
                                     </span>
                                 </div>
-                                <button onclick='window.print()' class='px-4 py-2 bg-amber-500 text-white font-bold rounded hover:bg-amber-600 transition'>
+                                <button onclick='window.print()' class='no-print px-6 py-2 bg-amber-500 text-white font-bold rounded hover:bg-amber-600 transition'>
                                     🖨️ Cetak Label Sekarang
                                 </button>
                             </div>

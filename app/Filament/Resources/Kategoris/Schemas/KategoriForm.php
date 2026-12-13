@@ -15,7 +15,6 @@ class KategoriForm
                     ->label('Nama Kategori')
                     ->required()
                     ->maxLength(255),
-            ])
-            ->maxWidth('xl');
+            ]);
     }
 }
