@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Barang extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+    'unit_id',
+    'kode_barang',
+    'nama_barang',
+    'kategori_id',
+    'lokasi_id',
+    'jumlah',
+    'harga_beli',
+    'tanggal_beli',
+    'sumber_dana',
+    'kondisi',
+    'keterangan',
+];
+
+    // Relasi Barang ke Unit Sekolah (Wajib untuk Tenancy Filament)
+    public function unit(): BelongsTo
+    {
+        return $this->belongsTo(Unit::class);
+    }
+
+    public function kategori(): BelongsTo
+    {
+        return $this->belongsTo(Kategori::class);
+    }
+
+    public function lokasi(): BelongsTo
+    {
+        return $this->belongsTo(Lokasi::class);
+    }
+}
