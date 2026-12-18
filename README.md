@@ -1,25 +1,27 @@
-# Inventaris SMK â€” Sistem Inventarisasi Aset Sekolah
+# Inventaris SMK - Sistem Inventarisasi Aset Sekolah
 
 Aplikasi manajemen inventaris aset berbasis **Laravel 13** dan **Filament 5** untuk yayasan pendidikan dengan banyak unit sekolah/lembaga (SD, SMP, SMK, RQ, dsb). Mendukung multi-tenant per unit, pencatatan barang & aset, foto barang, QR code, ekspor Excel, cetak PDF, log aktivitas, serta siklus hidup aset (mutasi, peminjaman, maintenance, penghapusan).
 
 ## Fitur
 
 ### Manajemen Aset
-- **Multi-tenant per Unit** â€” data barang, kategori, lokasi, dan pengguna ter-scope ke unit masing-masing. Pengurus yayasan dapat berpindah tenant lewat dropdown switcher.
-- **Kelola Unit Sekolah / Lembaga** â€” tambah/ubah unit baru (kode unik + nama) langsung dari panel admin, tanpa mengedit seeder.
-- **Data Barang & Aset** â€” kode barang (unik per unit), nama, kategori, lokasi, jumlah, harga beli, tanggal beli, sumber dana, kondisi, keterangan, dan foto.
-- **Kategori & Lokasi/Ruangan** â€” pengelolaan kategori dan ruang/kelas per unit, lengkap dengan jumlah variasi barang.
-- **Scan QR / Barcode** â€” halaman scan QR untuk identifikasi barang.
-- **Kelola Pengguna** â€” role `yayasan` (akses semua unit) dan `admin_unit` (akses unit miliknya).
-- **Log Aktivitas** â€” pencatatan aktivitas global via `spatie/laravel-activitylog` (khusus pengurus yayasan).
-- **Ekspor & Cetak** â€” ekspor Excel (`pxlrbt/filament-excel`), cetak PDF (`barryvdh/laravel-dompdf`), dan pembuatan QR code (`simplesoftwareio/simple-qrcode`).
+
+- **Multi-tenant per Unit** - data barang, kategori, lokasi, dan pengguna ter-scope ke unit masing-masing. Pengurus yayasan dapat berpindah tenant lewat dropdown switcher.
+- **Kelola Unit Sekolah / Lembaga** - tambah/ubah unit baru (kode unik + nama) langsung dari panel admin, tanpa mengedit seeder.
+- **Data Barang & Aset** - kode barang (unik per unit), nama, kategori, lokasi, jumlah, harga beli, tanggal beli, sumber dana, kondisi, keterangan, dan foto.
+- **Kategori & Lokasi/Ruangan** - pengelolaan kategori dan ruang/kelas per unit, lengkap dengan jumlah variasi barang.
+- **Scan QR / Barcode** - halaman scan QR untuk identifikasi barang.
+- **Kelola Pengguna** - role `yayasan` (akses semua unit) dan `admin_unit` (akses unit miliknya).
+- **Log Aktivitas** - pencatatan aktivitas global via `spatie/laravel-activitylog` (khusus pengurus yayasan).
+- **Ekspor & Cetak** - ekspor Excel (`pxlrbt/filament-excel`), cetak PDF (`barryvdh/laravel-dompdf`), dan pembuatan QR code (`simplesoftwareio/simple-qrcode`).
 
 ### Siklus Hidup & Transaksi Aset
-- **Mutasi / Transfer Aset** â€” pemindahan barang antar unit dan/atau ruangan (mis. proyektor dari SD ke SMP, atau dari Gudang ke Lab). Saat mutasi dibuat, lokasi/unit barang otomatis berpindah dan riwayat perpindahan tersimpan sebagai **audit trail**.
-- **Peminjaman & Pengembalian** â€” pencatatan peminjam (guru/staf/siswa), jumlah, tanggal pinjam, estimasi kembali, tanggal kembali, dan kondisi saat dikembalikan. Stok barang otomatis berkurang saat dipinjam dan bertambah saat dikembalikan; kondisi barang ikut diperbarui.
-- **Pelaporan Kerusakan & Maintenance** â€” tiket perbaikan dengan foto kerusakan, deskripsi, estimasi & biaya aktual, vendor/teknisi, tanggal lapor/mulai/selesai, dan status pengerjaan (`Dilaporkan`, `Sedang Diperbaiki`, `Selesai`, `Rusak Berat`).
-- **Penghapusan Aset (Disposal)** â€” alur pengajuan penghapusan barang rusak berat/afkir dengan metode `Dijual/Lelang`, `Dihibahkan`, atau `Dimusnahkan`. Wajib melalui **persetujuan yayasan** (aksi Setujui/Tolak hanya untuk role `yayasan`); stok barang berkurang saat disetujui.
-- **Audit Trail per Barang** â€” halaman edit Barang memiliki tab riwayat: Mutasi, Peminjaman, Maintenance, dan Penghapusan.
+
+- **Mutasi / Transfer Aset** - pemindahan barang antar unit dan/atau ruangan (mis. proyektor dari SD ke SMP, atau dari Gudang ke Lab). Saat mutasi dibuat, lokasi/unit barang otomatis berpindah dan riwayat perpindahan tersimpan sebagai **audit trail**.
+- **Peminjaman & Pengembalian** - pencatatan peminjam (guru/staf/siswa), jumlah, tanggal pinjam, estimasi kembali, tanggal kembali, dan kondisi saat dikembalikan. Stok barang otomatis berkurang saat dipinjam dan bertambah saat dikembalikan; kondisi barang ikut diperbarui.
+- **Pelaporan Kerusakan & Maintenance** - tiket perbaikan dengan foto kerusakan, deskripsi, estimasi & biaya aktual, vendor/teknisi, tanggal lapor/mulai/selesai, dan status pengerjaan (`Dilaporkan`, `Sedang Diperbaiki`, `Selesai`, `Rusak Berat`).
+- **Penghapusan Aset (Disposal)** - alur pengajuan penghapusan barang rusak berat/afkir dengan metode `Dijual/Lelang`, `Dihibahkan`, atau `Dimusnahkan`. Wajib melalui **persetujuan yayasan** (aksi Setujui/Tolak hanya untuk role `yayasan`); stok barang berkurang saat disetujui.
+- **Audit Trail per Barang** - halaman edit Barang memiliki tab riwayat: Mutasi, Peminjaman, Maintenance, dan Penghapusan.
 
 ## Persyaratan
 
@@ -67,13 +69,14 @@ composer dev     # jalankan server pengembangan
 | `admin_unit` | Hanya unit miliknya (barang, kategori, lokasi, scan QR, mutasi, peminjaman, maintenance, pengajuan penghapusan) |
 
 Panel admin tersedia di `/admin`. Setelah login:
+
 - `yayasan` diarahkan ke tenant default (unit pertama).
 - `admin_unit` diarahkan ke `/admin/{unit_id}` miliknya.
 
 ### Akun contoh (hasil seeder)
 
-- `yayasan@example.com` â€” role `yayasan`
-- `smk@example.com` â€” role `admin_unit`, unit SMK
+- `yayasan@example.com` - role `yayasan`
+- `smk@example.com` - role `admin_unit`, unit SMK
 
 > Kata sandi default dapat dilihat di `database/seeders/` (ubah sebelum digunakan di lingkungan produksi).
 
@@ -81,35 +84,35 @@ Panel admin tersedia di `/admin`. Setelah login:
 
 ```
 app/
-â”œâ”€â”€ Filament/
-â”‚   â”œâ”€â”€ Pages/ScanQrCode.php          # Halaman scan QR / barcode
-â”‚   â”œâ”€â”€ Resources/
-â”‚   â”‚   â”œâ”€â”€ Activities/               # Log aktivitas (global)
-â”‚   â”‚   â”œâ”€â”€ AssetDisposals/           # Penghapusan aset + persetujuan yayasan
-â”‚   â”‚   â”œâ”€â”€ AssetLoans/               # Peminjaman & pengembalian
-â”‚   â”‚   â”œâ”€â”€ AssetMaintenances/        # Kerusakan & maintenance
-â”‚   â”‚   â”œâ”€â”€ AssetMutations/           # Mutasi / transfer aset
-â”‚   â”‚   â”œâ”€â”€ Barangs/                  # Data barang & aset (+ RelationManagers audit trail)
-â”‚   â”‚   â”œâ”€â”€ Kategoris/                # Kategori barang
-â”‚   â”‚   â”œâ”€â”€ Lokasis/                  # Lokasi / ruangan
-â”‚   â”‚   â”œâ”€â”€ Units/                    # Kelola unit sekolah / lembaga
-â”‚   â”‚   â””â”€â”€ Users/                    # Kelola pengguna
-â”‚   â””â”€â”€ Widgets/                      # Statistik & rekap yayasan
-â”œâ”€â”€ Http/Responses/LoginResponse.php  # Redirect login per role/tenant
-â”œâ”€â”€ Models/                           # Barang, Kategori, Lokasi, Unit, User,
-â”‚                                     # AssetMutation, AssetLoan, AssetMaintenance, AssetDisposal
-â””â”€â”€ Providers/Filament/AdminPanelProvider.php
+|-- Filament/
+|   |-- Pages/ScanQrCode.php          # Halaman scan QR / barcode
+|   |-- Resources/
+|   |   |-- Activities/               # Log aktivitas (global)
+|   |   |-- AssetDisposals/           # Penghapusan aset + persetujuan yayasan
+|   |   |-- AssetLoans/               # Peminjaman & pengembalian
+|   |   |-- AssetMaintenances/        # Kerusakan & maintenance
+|   |   |-- AssetMutations/           # Mutasi / transfer aset
+|   |   |-- Barangs/                  # Data barang & aset (+ RelationManagers audit trail)
+|   |   |-- Kategoris/                # Kategori barang
+|   |   |-- Lokasis/                  # Lokasi / ruangan
+|   |   |-- Units/                    # Kelola unit sekolah / lembaga
+|   |   `-- Users/                    # Kelola pengguna
+|   `-- Widgets/                      # Statistik & rekap yayasan
+|-- Http/Responses/LoginResponse.php  # Redirect login per role/tenant
+|-- Models/                           # Barang, Kategori, Lokasi, Unit, User,
+|                                     # AssetMutation, AssetLoan, AssetMaintenance, AssetDisposal
+`-- Providers/Filament/AdminPanelProvider.php
 ```
 
 ## Perintah Berguna
 
 ```bash
-php artisan migrate:fresh --seed   # reset database + seed awal
+php artisan migrate:fresh --seed    # reset database + seed awal
 php artisan route:list --path=asset # cek rute modul transaksi aset
 php artisan route:list --path=units # cek rute resource unit
-php artisan optimize:clear         # bersihkan cache (termasuk cache Filament)
-php artisan test                   # jalankan test suite
-composer lint                      # format kode (Pint)
+php artisan optimize:clear          # bersihkan cache (termasuk cache Filament)
+php artisan test                    # jalankan test suite
+composer lint                       # format kode (Pint)
 ```
 
 ## Catatan Multi-Tenant
