@@ -106,6 +106,17 @@ class BarangResource extends Resource
                             ->prefix('Rp')
                             ->placeholder('Contoh: 2000000'),
 
+                        TextInput::make('umur_ekonomis')
+                            ->label('Umur Ekonomis (tahun)')
+                            ->numeric()
+                            ->placeholder('Contoh: 5'),
+
+                        TextInput::make('nilai_residu')
+                            ->label('Nilai Residu / Sisa (Rp)')
+                            ->numeric()
+                            ->prefix('Rp')
+                            ->placeholder('Opsional'),
+
                         DatePicker::make('tanggal_beli')
                             ->label('Tanggal Pembelian')
                             ->displayFormat('d/m/Y'),
@@ -177,6 +188,18 @@ class BarangResource extends Resource
                     ->label('Harga Beli')
                     ->money('IDR', locale: 'id')
                     ->sortable(),
+
+                TextColumn::make('nilai_buku')
+                    ->label('Nilai Buku')
+                    ->money('IDR', locale: 'id')
+                    ->placeholder('-')
+                    ->toggleable(isToggledHiddenByDefault: true),
+
+                TextColumn::make('penyusutan')
+                    ->label('Penyusutan')
+                    ->money('IDR', locale: 'id')
+                    ->placeholder('-')
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('tanggal_beli')
                     ->label('Tgl Beli')
