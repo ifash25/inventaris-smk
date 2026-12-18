@@ -338,7 +338,12 @@ class BarangResource extends Resource
 
     public static function getRelations(): array
     {
-        return [];
+        return [
+            \App\Filament\Resources\Barangs\RelationManagers\MutationsRelationManager::class,
+            \App\Filament\Resources\Barangs\RelationManagers\LoansRelationManager::class,
+            \App\Filament\Resources\Barangs\RelationManagers\MaintenancesRelationManager::class,
+            \App\Filament\Resources\Barangs\RelationManagers\DisposalsRelationManager::class,
+        ];
     }
 
     public static function getPages(): array

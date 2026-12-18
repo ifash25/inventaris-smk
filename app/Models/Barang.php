@@ -41,6 +41,26 @@ class Barang extends Model
         return $this->belongsTo(Unit::class);
     }
 
+    public function mutations(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AssetMutation::class);
+    }
+
+    public function loans(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AssetLoan::class);
+    }
+
+    public function maintenances(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AssetMaintenance::class);
+    }
+
+    public function disposals(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AssetDisposal::class);
+    }
+
     public function kategori(): BelongsTo
     {
         return $this->belongsTo(Kategori::class);
