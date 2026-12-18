@@ -22,6 +22,8 @@ class KategoriResource extends Resource
 
     protected static ?string $navigationLabel = 'Kategori';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data';
+
     protected static ?string $modelLabel = 'Kategori';
 
     protected static ?string $pluralModelLabel = 'Kategori';

@@ -29,6 +29,8 @@ class AssetLoanResource extends Resource
 
     protected static ?string $navigationLabel = 'Peminjaman Aset';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Transaksi Aset';
+
     protected static ?string $modelLabel = 'Peminjaman';
 
     protected static ?string $pluralModelLabel = 'Peminjaman Aset';

@@ -24,6 +24,8 @@ class LaporanExport extends Page
 
     protected static ?string $navigationLabel = 'Laporan & Export';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Laporan';
+
     protected static ?string $title = 'Laporan & Export Dokumen';
 
     protected static ?int $navigationSort = 8;

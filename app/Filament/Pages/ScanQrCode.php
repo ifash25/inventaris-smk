@@ -10,6 +10,8 @@ class ScanQrCode extends Page
 
     protected static ?string $navigationLabel = 'Scan QR / Barcode';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data';
+
     protected static ?string $title = 'Inspeksi & Scan Aset';
 
     // Menentukan urutan menu di sidebar (angka lebih besar berada di bawah)

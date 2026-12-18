@@ -27,6 +27,8 @@ class AssetMutationResource extends Resource
 
     protected static ?string $navigationLabel = 'Mutasi Aset';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Transaksi Aset';
+
     protected static ?string $modelLabel = 'Mutasi Aset';
 
     protected static ?string $pluralModelLabel = 'Mutasi Aset';

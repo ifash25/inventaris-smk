@@ -19,6 +19,8 @@ class ActivityResource extends Resource
 
     protected static ?string $navigationLabel = 'Log Aktivitas';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Administrasi';
+
     protected static ?string $modelLabel = 'Log Aktivitas';
 
     protected static ?string $pluralModelLabel = 'Log Aktivitas';

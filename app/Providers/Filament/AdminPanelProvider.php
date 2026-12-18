@@ -34,6 +34,12 @@ class AdminPanelProvider extends PanelProvider
             // Menampilkan Brand Name Dinamis: "Inventaris - [Nama Unit]" atau "Inventaris SEKOLAH"
             ->brandName(fn () => 'Inventaris ' . (Filament::getTenant()?->nama_unit ?? 'SEKOLAH'))
             ->tenant(Unit::class)
+            ->navigationGroups([
+                \Filament\Navigation\NavigationGroup::make('Master Data')->collapsed(),
+                \Filament\Navigation\NavigationGroup::make('Transaksi Aset'),
+                \Filament\Navigation\NavigationGroup::make('Laporan'),
+                \Filament\Navigation\NavigationGroup::make('Administrasi')->collapsed(),
+            ])
             // Menampilkan dropdown switcher unit HANYA untuk role yayasan
             ->tenantMenu(fn () => Auth::user()?->role === 'yayasan')
             ->colors([

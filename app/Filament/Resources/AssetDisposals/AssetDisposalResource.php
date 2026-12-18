@@ -30,6 +30,8 @@ class AssetDisposalResource extends Resource
 
     protected static ?string $navigationLabel = 'Penghapusan Aset';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Transaksi Aset';
+
     protected static ?string $modelLabel = 'Penghapusan Aset';
 
     protected static ?string $pluralModelLabel = 'Penghapusan Aset';

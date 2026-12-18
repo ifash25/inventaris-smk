@@ -24,6 +24,8 @@ class LokasiResource extends Resource
 
     protected static ?string $navigationLabel = 'Lokasi / Ruangan';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data';
+
     protected static ?string $modelLabel = 'Lokasi';
 
     protected static ?string $pluralModelLabel = 'Lokasi';

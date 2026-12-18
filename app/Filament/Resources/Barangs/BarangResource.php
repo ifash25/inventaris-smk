@@ -36,6 +36,8 @@ class BarangResource extends Resource
 
     protected static ?string $navigationLabel = 'Data Barang & Aset';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Master Data';
+
     protected static ?string $modelLabel = 'Barang';
 
     protected static ?string $pluralModelLabel = 'Data Barang & Aset';

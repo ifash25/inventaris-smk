@@ -29,6 +29,8 @@ class AssetMaintenanceResource extends Resource
 
     protected static ?string $navigationLabel = 'Kerusakan & Maintenance';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Transaksi Aset';
+
     protected static ?string $modelLabel = 'Maintenance';
 
     protected static ?string $pluralModelLabel = 'Kerusakan & Maintenance';

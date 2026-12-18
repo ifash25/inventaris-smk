@@ -23,6 +23,8 @@ class UnitResource extends Resource
 
     protected static ?string $navigationLabel = 'Unit Sekolah / Lembaga';
 
+    protected static string | \UnitEnum | null $navigationGroup = 'Administrasi';
+
     protected static ?string $modelLabel = 'Unit';
 
     protected static ?string $pluralModelLabel = 'Unit Sekolah / Lembaga';
