@@ -1,6 +1,6 @@
 # Inventaris SMK - Sistem Inventarisasi Aset Sekolah
 
-Aplikasi manajemen inventaris aset berbasis **Laravel 13** dan **Filament 5** untuk yayasan pendidikan dengan banyak unit sekolah/lembaga (SD, SMP, SMK, RQ, dsb). Mendukung multi-tenant per unit, pencatatan barang & aset, foto barang, QR code, ekspor Excel, cetak PDF, log aktivitas, serta siklus hidup aset (mutasi, peminjaman, maintenance, penghapusan).
+Aplikasi manajemen inventaris aset berbasis **Laravel 13** dan **Filament 5** untuk yayasan pendidikan dengan banyak unit sekolah/lembaga (SD, SMP, SMK, RQ, dsb). Mendukung multi-tenant per unit, pencatatan barang & aset, foto barang, QR code, ekspor Excel, cetak PDF, log aktivitas, siklus hidup aset (mutasi, peminjaman, maintenance, penghapusan), dashboard analitik yayasan, perhitungan penyusutan, serta laporan KIR/BAST/Audit Tahunan.
 
 ## Fitur
 
@@ -22,6 +22,20 @@ Aplikasi manajemen inventaris aset berbasis **Laravel 13** dan **Filament 5** un
 - **Pelaporan Kerusakan & Maintenance** - tiket perbaikan dengan foto kerusakan, deskripsi, estimasi & biaya aktual, vendor/teknisi, tanggal lapor/mulai/selesai, dan status pengerjaan (`Dilaporkan`, `Sedang Diperbaiki`, `Selesai`, `Rusak Berat`).
 - **Penghapusan Aset (Disposal)** - alur pengajuan penghapusan barang rusak berat/afkir dengan metode `Dijual/Lelang`, `Dihibahkan`, atau `Dimusnahkan`. Wajib melalui **persetujuan yayasan** (aksi Setujui/Tolak hanya untuk role `yayasan`); stok barang berkurang saat disetujui.
 - **Audit Trail per Barang** - halaman edit Barang memiliki tab riwayat: Mutasi, Peminjaman, Maintenance, dan Penghapusan.
+
+### Pelaporan, Penyusutan & Export Data
+
+- **Dashboard Analitik Yayasan** (khusus role `yayasan`):
+  - Total nilai perolehan, total nilai buku, dan total penyusutan aset seluruh unit.
+  - Grafik perbandingan jumlah aset per unit.
+  - Grafik persentase kondisi barang (Baik / Rusak Ringan / Rusak Berat).
+  - Tabel aset paling sering rusak/diperbaiki berdasarkan tiket maintenance.
+- **Perhitungan Penyusutan (Depreciation)** - nilai buku aset dihitung otomatis dengan metode garis lurus berdasarkan `harga_beli`, `umur_ekonomis`, `nilai_residu`, dan `tanggal_beli`. Tersedia di form, tabel Barang, dan export.
+- **Laporan & Export Dokumen** (menu **Laporan & Export**):
+  - **Kartu Inventaris Ruangan (KIR)** - PDF siap tempel di dinding, bisa difilter per ruangan.
+  - **Berita Acara Serah Terima (BAST)** - PDF dengan input penyerah/penerima/jabatan/keperluan dan pilihan barang.
+  - **Laporan Audit Tahunan** - PDF ringkasan aset, harga beli, dan nilai buku per tahun.
+  - **Export Excel & CSV** - unduh daftar inventaris (termasuk nilai buku & penyusutan) sesuai filter ruangan.
 
 ## Persyaratan
 
@@ -84,8 +98,11 @@ Panel admin tersedia di `/admin`. Setelah login:
 
 ```
 app/
+|-- Exports/InventarisExport.php      # Export Excel/CSV daftar inventaris
 |-- Filament/
-|   |-- Pages/ScanQrCode.php          # Halaman scan QR / barcode
+|   |-- Pages/
+|   |   |-- LaporanExport.php         # Halaman KIR, BAST, Audit Tahunan
+|   |   `-- ScanQrCode.php            # Halaman scan QR / barcode
 |   |-- Resources/
 |   |   |-- Activities/               # Log aktivitas (global)
 |   |   |-- AssetDisposals/           # Penghapusan aset + persetujuan yayasan
@@ -97,7 +114,9 @@ app/
 |   |   |-- Lokasis/                  # Lokasi / ruangan
 |   |   |-- Units/                    # Kelola unit sekolah / lembaga
 |   |   `-- Users/                    # Kelola pengguna
-|   `-- Widgets/                      # Statistik & rekap yayasan
+|   `-- Widgets/                      # Statistik, grafik, & rekap yayasan
+|                                     # (NilaiAsetOverview, AsetPerUnitChart,
+|                                     #  KondisiBarangChart, AsetSeringRusakTable)
 |-- Http/Responses/LoginResponse.php  # Redirect login per role/tenant
 |-- Models/                           # Barang, Kategori, Lokasi, Unit, User,
 |                                     # AssetMutation, AssetLoan, AssetMaintenance, AssetDisposal
@@ -108,8 +127,9 @@ app/
 
 ```bash
 php artisan migrate:fresh --seed    # reset database + seed awal
-php artisan route:list --path=asset # cek rute modul transaksi aset
-php artisan route:list --path=units # cek rute resource unit
+php artisan route:list --path=asset   # cek rute modul transaksi aset
+php artisan route:list --path=laporan # cek rute halaman Laporan & Export
+php artisan route:list --path=units   # cek rute resource unit
 php artisan optimize:clear          # bersihkan cache (termasuk cache Filament)
 php artisan test                    # jalankan test suite
 composer lint                       # format kode (Pint)
@@ -121,6 +141,7 @@ composer lint                       # format kode (Pint)
 - Resource yang bukan milik unit (seperti **Unit** dan **Log Aktivitas**) menonaktifkan scoping dengan `protected static bool $isScopedToTenant = false;`.
 - Resource transaksi aset (Mutasi, Peminjaman, Maintenance, Penghapusan) memakai `$isScopedToTenant = true` dengan relasi `unit`.
 - Dropdown **Barang** di form transaksi di-scope ke tenant aktif agar tidak memilih barang unit lain.
+- Widget dashboard yayasan memakai `withoutGlobalScopes()` agar agregat mencakup seluruh unit.
 - Akses lintas tenant diatur di `User::getTenants()`, `User::canAccessTenant()`, dan `User::getDefaultTenant()`.
 
 ## Lisensi

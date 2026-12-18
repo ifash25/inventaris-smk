@@ -2,9 +2,12 @@
 
 namespace App\Filament\Pages;
 
+use App\Exports\InventarisExport;
 use App\Models\Barang;
 use App\Models\Lokasi;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Maatwebsite\Excel\Excel as ExcelWriter;
+use Maatwebsite\Excel\Facades\Excel;
 use Filament\Actions\Action;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
@@ -90,6 +93,18 @@ class LaporanExport extends Page
                             ->icon('heroicon-o-arrow-down-tray')
                             ->color('primary')
                             ->action(fn () => $this->downloadKir()),
+
+                        Action::make('exportExcel')
+                            ->label('Export Excel')
+                            ->icon('heroicon-o-document-arrow-down')
+                            ->color('success')
+                            ->action(fn () => $this->exportExcel()),
+
+                        Action::make('exportCsv')
+                            ->label('Export CSV')
+                            ->icon('heroicon-o-table-cells')
+                            ->color('gray')
+                            ->action(fn () => $this->exportCsv()),
                     ]),
 
                 Section::make('Berita Acara Serah Terima (BAST)')
@@ -180,6 +195,42 @@ class LaporanExport extends Page
         return response()->streamDownload(
             fn () => print($pdf->output()),
             'KIR_' . ($unit?->kode_unit ?? 'unit') . '_' . date('Y-m-d') . '.pdf'
+        );
+    }
+
+    protected function inventarisQuery()
+    {
+        $unit = $this->tenantUnit();
+        $lokasi = $this->lokasi_id ? Lokasi::find($this->lokasi_id) : null;
+
+        return Barang::query()
+            ->where('unit_id', $unit?->id)
+            ->when($lokasi, fn ($q) => $q->where('lokasi_id', $lokasi->id))
+            ->with(['kategori', 'lokasi'])
+            ->orderBy('kode_barang');
+    }
+
+    public function exportExcel()
+    {
+        $unit = $this->tenantUnit();
+        $barangs = $this->inventarisQuery()->get();
+
+        return Excel::download(
+            new InventarisExport($barangs, 'Inventaris ' . ($unit?->kode_unit ?? 'Unit')),
+            'Inventaris_' . ($unit?->kode_unit ?? 'unit') . '_' . date('Y-m-d') . '.xlsx',
+            ExcelWriter::XLSX
+        );
+    }
+
+    public function exportCsv()
+    {
+        $unit = $this->tenantUnit();
+        $barangs = $this->inventarisQuery()->get();
+
+        return Excel::download(
+            new InventarisExport($barangs),
+            'Inventaris_' . ($unit?->kode_unit ?? 'unit') . '_' . date('Y-m-d') . '.csv',
+            ExcelWriter::CSV
         );
     }
 
