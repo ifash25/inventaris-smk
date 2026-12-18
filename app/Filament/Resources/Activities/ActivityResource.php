@@ -25,6 +25,9 @@ class ActivityResource extends Resource
 
     protected static ?int $navigationSort = 7;
 
+    // Activity log bersifat global, bukan milik satu unit (tidak punya relasi "unit").
+    protected static bool $isScopedToTenant = false;
+
     // Hanya Pengurus Yayasan yang bisa melihat log global
     public static function canViewAny(): bool
     {

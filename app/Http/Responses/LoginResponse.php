@@ -2,8 +2,8 @@
 
 namespace App\Http\Responses;
 
+use Filament\Auth\Http\Responses\Contracts\LoginResponse as Responsable;
 use Filament\Facades\Filament;
-use Filament\Http\Responses\Auth\Contracts\LoginResponse as Responsable;
 use Illuminate\Http\RedirectResponse;
 use Livewire\Features\SupportRedirects\Redirector;
 
@@ -11,14 +11,8 @@ class LoginResponse implements Responsable
 {
     public function toResponse($request): RedirectResponse | Redirector
     {
-        $user = Filament::auth()->user();
-        $tenant = Filament::getUserNumberFromTenant($user?->unit ?? \App\Models\Unit::first());
-
-        // Pengurus Yayasan masuk ke Unit 1, Admin Unit otomatis ke Unit miliknya
-        if ($user?->role === 'admin_unit' && $user?->unit_id) {
-            return redirect()->to("/admin/{$user->unit_id}");
-        }
-
-        return redirect()->to('/admin/1');
+        // Jangan pakai intended(): URL lama dari sesi sebelumnya (mis. tenant lain)
+        // bisa menyebabkan 404 saat user unit lain login.
+        return redirect()->to(Filament::getUrl());
     }
 }

@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Filament\Http\Responses\Auth\Contracts\LoginResponse;
+use Filament\Auth\Http\Responses\Contracts\LoginResponse;
 use App\Http\Responses\LoginResponse as CustomLoginResponse;
 class AppServiceProvider extends ServiceProvider
 {

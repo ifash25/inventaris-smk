@@ -59,6 +59,7 @@ class UserResource extends Resource
                 TextInput::make('password')
                     ->label('Kata Sandi')
                     ->password()
+                    ->dehydrated(fn (?string $state): bool => filled($state))
                     ->dehydrateStateUsing(fn ($state) => filled($state) ? Hash::make($state) : null)
                     ->required(fn (string $context): bool => $context === 'create')
                     ->maxLength(255),

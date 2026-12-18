@@ -1,58 +1,109 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Inventaris SMK â€” Sistem Inventarisasi Aset Sekolah
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi manajemen inventaris aset berbasis **Laravel 13** dan **Filament 5** untuk yayasan pendidikan dengan banyak unit sekolah/lembaga (SD, SMP, SMK, RQ, dsb). Mendukung multi-tenant per unit, pencatatan barang & aset, foto barang, QR code, ekspor Excel, cetak PDF, dan log aktivitas.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Multi-tenant per Unit** â€” data barang, kategori, lokasi, dan pengguna ter-scope ke unit masing-masing. Pengurus yayasan dapat berpindah tenant lewat dropdown switcher.
+- **Kelola Unit Sekolah / Lembaga** â€” tambah/ubah unit baru (kode unik + nama) langsung dari panel admin, tanpa mengedit seeder.
+- **Data Barang & Aset** â€” kode barang (unik per unit), nama, kategori, lokasi, jumlah, harga beli, tanggal beli, sumber dana, kondisi, keterangan, dan foto.
+- **Kategori & Lokasi/Ruangan** â€” pengelolaan kategori dan ruang/kelas per unit, lengkap dengan jumlah variasi barang.
+- **Scan QR / Barcode** â€” halaman scan QR untuk identifikasi barang.
+- **Kelola Pengguna** â€” role `yayasan` (akses semua unit) dan `admin_unit` (akses unit miliknya).
+- **Log Aktivitas** â€” pencatatan aktivitas global via `spatie/laravel-activitylog` (khusus pengurus yayasan).
+- **Ekspor & Cetak** â€” ekspor Excel (`pxlrbt/filament-excel`), cetak PDF (`barryvdh/laravel-dompdf`), dan pembuatan QR code (`simplesoftwareio/simple-qrcode`).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Persyaratan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.3+
+- Composer
+- Node.js & npm (Vite)
+- MySQL / MariaDB (default: `db_inventaris_smk`)
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi
 
 ```bash
-composer require laravel/boost --dev
+# 1. Klon repositori
+cd inventaris-smk
 
-php artisan boost:install
+# 2. Install dependensi PHP dan JS
+composer install
+npm install
+
+# 3. Salin konfigurasi lingkungan & generate key
+cp .env.example .env
+php artisan key:generate
+
+# 4. Atur koneksi database di .env, lalu jalankan migrasi + seeder
+php artisan migrate --seed
+
+# 5. Build aset frontend
+npm run build
+
+# 6. Jalankan aplikasi
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Atau gunakan script siap pakai:
 
-## Contributing
+```bash
+composer setup   # install, migrate, build
+composer dev     # jalankan server pengembangan
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Akun & Akses
 
-## Code of Conduct
+| Role | Akses |
+|---|---|
+| `yayasan` | Seluruh unit, termasuk **Kelola Pengguna**, **Unit Sekolah / Lembaga**, dan **Log Aktivitas** |
+| `admin_unit` | Hanya unit miliknya (barang, kategori, lokasi, scan QR) |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Panel admin tersedia di `/admin`. Setelah login:
+- `yayasan` diarahkan ke tenant default (unit pertama).
+- `admin_unit` diarahkan ke `/admin/{unit_id}` miliknya.
 
-## Security Vulnerabilities
+### Akun contoh (hasil seeder)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- `yayasan@example.com` â€” role `yayasan`
+- `smk@example.com` â€” role `admin_unit`, unit SMK
 
-## License
+> Kata sandi default dapat dilihat di `database/seeders/` (ubah sebelum digunakan di lingkungan produksi).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Struktur Utama
+
+```
+app/
+â”œâ”€â”€ Filament/
+â”‚   â”œâ”€â”€ Pages/ScanQrCode.php          # Halaman scan QR / barcode
+â”‚   â”œâ”€â”€ Resources/
+â”‚   â”‚   â”œâ”€â”€ Activities/               # Log aktivitas (global)
+â”‚   â”‚   â”œâ”€â”€ Barangs/                  # Data barang & aset
+â”‚   â”‚   â”œâ”€â”€ Kategoris/                # Kategori barang
+â”‚   â”‚   â”œâ”€â”€ Lokasis/                  # Lokasi / ruangan
+â”‚   â”‚   â”œâ”€â”€ Units/                    # Kelola unit sekolah / lembaga
+â”‚   â”‚   â””â”€â”€ Users/                    # Kelola pengguna
+â”‚   â””â”€â”€ Widgets/                      # Statistik & rekap yayasan
+â”œâ”€â”€ Http/Responses/LoginResponse.php  # Redirect login per role/tenant
+â”œâ”€â”€ Models/                           # Barang, Kategori, Lokasi, Unit, User
+â””â”€â”€ Providers/Filament/AdminPanelProvider.php
+```
+
+## Perintah Berguna
+
+```bash
+php artisan migrate:fresh --seed   # reset database + seed awal
+php artisan route:list --path=units # cek rute resource unit
+php artisan optimize:clear         # bersihkan cache (termasuk cache Filament)
+php artisan test                   # jalankan test suite
+composer lint                      # format kode (Pint)
+```
+
+## Catatan Multi-Tenant
+
+- Tenant ditentukan oleh model `Unit` pada `AdminPanelProvider` (`->tenant(Unit::class)`).
+- Resource yang bukan milik unit (seperti **Unit** dan **Log Aktivitas**) menonaktifkan scoping dengan `protected static bool $isScopedToTenant = false;`.
+- Akses lintas tenant diatur di `User::getTenants()`, `User::canAccessTenant()`, dan `User::getDefaultTenant()`.
+
+## Lisensi
+
+Proyek ini menggunakan lisensi [MIT](https://opensource.org/licenses/MIT).
